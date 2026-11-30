@@ -1,5 +1,11 @@
 # particle
 
+### ▶ [Particle Slingshot – play it in your browser](https://epic-slingshot.netlify.app/)
+
+An interactive browser game: fire protons, pions, electrons and muons with a slingshot or a shotgun into a simulated ePIC LFHCal
+and watch the showers develop. The showers follow the models and parameters of this project's GEANT4 simulations and
+neural-network studies. English and Hungarian; source in [`submodules/epic-slingshot/`](https://github.com/robertlakatos/epic-slingshot).
+
 Particle simulation project.
 
 ## Structure
@@ -18,7 +24,7 @@ Particle simulation project.
 ## Clone
 
 ```sh
-git clone --recurse-submodules [https://github.com/EgyipTomi425/particle.git](https://github.com/EgyipTomi425/particle.git)
+git clone --recurse-submodules https://github.com/EgyipTomi425/particle.git
 ```
 
 ## Update submodules

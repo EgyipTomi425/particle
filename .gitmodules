@@ -18,3 +18,6 @@
 	path = submodules/Echter_XGBoost
 	url = https://github.com/EgyipTomi425/Echter_XGBoost.git
 	branch = main
+[submodule "submodules/epic-slingshot"]
+	path = submodules/epic-slingshot
+	url = https://github.com/robertlakatos/epic-slingshot.git

@@ -132,6 +132,61 @@ for momentum and 0.004 mrad for the angle).
 
 ![predictions per second, three ways](https://raw.githubusercontent.com/EgyipTomi425/models-particle/v4_2026_12/lib/readout/results/v3/figures/speed_methods.png)
 
+All 36 networks, fastest version (the changes and `torch.compile`, BF16): showers (pairs) per second, time per shower
+(pair), and the factor against the v3 code (batch 512 / 64):
+
+| | 60 layers | 13 (hw#1) | 7 (ePIC 7) | 7 (5/10/15) |
+|---|---|---|---|---|
+| proton, momentum | 68,839 (14.5 µs, 6.5×) | 126,013 (7.9 µs, 6.5×) | 159,693 (6.3 µs, 6.3×) | 156,262 (6.4 µs, 6.3×) |
+| proton, angle | 68,826 (14.5 µs, 6.5×) | 125,979 (7.9 µs, 6.5×) | 160,103 (6.2 µs, 6.3×) | 156,117 (6.4 µs, 6.3×) |
+| proton, segmentation (pair) | 8,100 (123 µs, 3.7×) | 13,064 (76.5 µs, 3.2×) | 15,542 (64.3 µs, 3.1×) | 15,278 (65.5 µs, 3.1×) |
+| pion, momentum | 76,722 (13.0 µs, 6.5×) | 141,996 (7.0 µs, 6.4×) | 178,750 (5.6 µs, 6.3×) | 175,031 (5.7 µs, 6.3×) |
+| pion, angle | 76,931 (13.0 µs, 6.5×) | 142,083 (7.0 µs, 6.4×) | 179,051 (5.6 µs, 6.3×) | 175,597 (5.7 µs, 6.3×) |
+| pion, segmentation (pair) | 9,033 (111 µs, 3.7×) | 14,473 (69.1 µs, 3.2×) | 17,036 (58.7 µs, 3.2×) | 16,797 (59.5 µs, 3.2×) |
+| electron, momentum | 233,010 (4.3 µs, 5.4×) | 376,467 (2.7 µs, 5.5×) | 474,198 (2.1 µs, 6.1×) | 451,186 (2.2 µs, 6.0×) |
+| electron, angle | 233,783 (4.3 µs, 5.4×) | 374,218 (2.7 µs, 5.5×) | 477,607 (2.1 µs, 6.1×) | 456,304 (2.2 µs, 5.7×) |
+| electron, segmentation (pair) | 30,663 (32.6 µs, 4.7×) | 36,224 (27.6 µs, 5.9×) | 38,142 (26.2 µs, 6.2×) | 39,523 (25.3 µs, 6.2×) |
+
+Where the GPU time goes in the momentum network: the share of each step, pion, batches of 2,048 showers, without
+`torch.compile`; the v3 code with 60 layers, hw#1 and ePIC 7, and the 60-layer network with the code changes
+([`v3_stage_time.py`](https://github.com/EgyipTomi425/models-particle/blob/v4_2026_12/lib/scripts/v3_stage_time.py),
+[`stage_time_pion.json`](https://github.com/EgyipTomi425/models-particle/blob/v4_2026_12/lib/readout/results/v3/stage_time_pion.json)):
+
+| step | 60 layers | 13 (hw#1) | 7 (ePIC 7) | 60 layers, with the changes |
+|---|---|---|---|---|
+| x–y convolutions (3 blocks) | 79.7 % | 81.3 % | 80.8 % | 71.3 % |
+| slice tokens: pooling, slice sums | 8.4 % | 8.0 % | 8.1 % | 12.2 % |
+| cell-token MLP | 4.4 % | 4.5 % | 4.6 % | 6.4 % |
+| neighbour search | 3.2 % | 2.2 % | 2.0 % | 3.9 % |
+| z transformer (4 layers) | 2.9 % | 1.7 % | 1.8 % | 4.2 % |
+| token building from cells | 1.4 % | 2.1 % | 2.6 % | 1.9 % |
+| head | 0.0 % | 0.1 % | 0.1 % | 0.0 % |
+| total per shower: v3 code → with the changes | 80.1 → 55.1 µs | 41.6 → 28.8 µs | 31.6 → 22.7 µs | 55.1 µs |
+
+Where the GPU time goes in the segmentation network: GPU time per step with the code changes, without `torch.compile`,
+batches of 256 pion pairs; "padded": the depth attention padded to all channels of the readout, as in the v3 code
+([`v3_seg_time.py`](https://github.com/EgyipTomi425/models-particle/blob/v4_2026_12/lib/scripts/v3_seg_time.py),
+[`seg_time_pion.json`](https://github.com/EgyipTomi425/models-particle/blob/v4_2026_12/lib/readout/results/v3/seg_time_pion.json)):
+
+| step, µs per pair | 60 layers | 13 (hw#1) | 7 (ePIC 7) | 7 (5/10/15) |
+|---|---|---|---|---|
+| x–y convolutions (3 blocks) | 74.3 | 38.0 | 28.5 | 29.3 |
+| two slots (3 rounds of attention) | 50.2 | 26.0 | 19.5 | 20.1 |
+| depth attention per tower | 47.8 (padded: 107.4) | 32.2 (padded: 46.7) | 28.1 (padded: 37.9) | 28.4 (padded: 38.1) |
+| 4th x–y block | 24.7 | 12.7 | 9.5 | 9.8 |
+| the rest: slice pooling and sums, indexing | 18.7 | 10.1 | 7.8 | 8.0 |
+| token building (the pair's cells merged) | 7.4 | 6.9 | 7.1 | 7.1 |
+| back to the cells (MLP) | 7.4 | 3.8 | 2.9 | 2.9 |
+| cell-token MLP | 6.9 | 3.9 | 3.1 | 3.1 |
+| neighbour search | 4.7 | 3.0 | 2.5 | 2.6 |
+| z transformer (4 layers) | 3.3 | 1.8 | 1.6 | 1.6 |
+| total | 245.4 (padded: 305.6) | 138.4 (padded: 153.7) | 110.4 (padded: 122.0) | 112.9 (padded: 123.8) |
+| hit cells per pair (one shower) | 2,481 (1,331) | 1,250 (702) | 923 (530) | 950 (545) |
+| padded depth attention: places with a cell | 11.0 % | 25.5 % | 35.0 % | 36.0 % |
+
+How it was measured, and all numbers:
+[README, Inference speed](https://github.com/EgyipTomi425/models-particle/blob/v4_2026_12/lib/readout/README.md#inference-speed-what-limits-it-and-how-fast-it-gets) at `v4_2026_12`.
+
 ### Also in the talk
 
 From the slides (the numbers are those of the slides; the sources are linked):

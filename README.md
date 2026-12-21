@@ -2,7 +2,7 @@
 
 [![Particle Slingshot](https://img.shields.io/badge/play-Particle_Slingshot-00a8a8?logo=netlify&logoColor=white)](https://epic-slingshot.netlify.app/)
 [![AI4EIC 2026 talk](https://img.shields.io/badge/AI4EIC_2026-talk_recording-c0392b)](https://github.com/EgyipTomi425/models-particle/releases/download/v4_2026_12/AI4EIC_2026_talk_recording_2026-12-16.mp4)
-[![models-particle release](https://img.shields.io/github/v/release/EgyipTomi425/models-particle?label=models-particle&color=2e7d32)](https://github.com/EgyipTomi425/models-particle/releases/latest)
+[![models-particle v4_2026_12](https://img.shields.io/badge/models--particle-v4__2026__12-2e7d32?logo=github)](https://github.com/EgyipTomi425/models-particle/releases/tag/v4_2026_12)
 [![open issues](https://img.shields.io/github/issues/EgyipTomi425/particle?color=1f6feb)](https://github.com/EgyipTomi425/particle/issues)
 
 ### ▶ [Particle Slingshot – play it in your browser](https://epic-slingshot.netlify.app/)

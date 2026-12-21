@@ -1,16 +1,28 @@
 # particle
 
+[![Particle Slingshot](https://img.shields.io/badge/play-Particle_Slingshot-00a8a8?logo=netlify&logoColor=white)](https://epic-slingshot.netlify.app/)
+[![AI4EIC 2026 talk](https://img.shields.io/badge/AI4EIC_2026-talk_recording-c0392b)](https://github.com/EgyipTomi425/models-particle/releases/download/v4_2026_12/AI4EIC_2026_talk_recording_2026-12-16.mp4)
+[![models-particle release](https://img.shields.io/github/v/release/EgyipTomi425/models-particle?label=models-particle&color=2e7d32)](https://github.com/EgyipTomi425/models-particle/releases/latest)
+[![open issues](https://img.shields.io/github/issues/EgyipTomi425/particle?color=1f6feb)](https://github.com/EgyipTomi425/particle/issues)
+
 ### ▶ [Particle Slingshot – play it in your browser](https://epic-slingshot.netlify.app/)
 
 An interactive browser game: fire protons, pions, electrons and muons with a slingshot or a shotgun into a simulated ePIC LFHCal
 and watch the showers develop. The showers follow the models and parameters of this project's GEANT4 simulations and
 neural-network studies. English and Hungarian; source in [`submodules/epic-slingshot/`](https://github.com/robertlakatos/epic-slingshot).
 
+### ▶ [AI4EIC 2026 talk – watch the recording](https://github.com/EgyipTomi425/models-particle/releases/download/v4_2026_12/AI4EIC_2026_talk_recording_2026-12-16.mp4)
+
+*AI-Enhanced Readout and Real-Time Calorimeter Reconstruction for the EIC*: the LFHCal work of this project at the 5th
+AI4EIC workshop (Duke University, 15–18 December 2026), talk on 16 December. The final material is the release
+[`v4_2026_12`](https://github.com/EgyipTomi425/models-particle/releases/tag/v4_2026_12) of models-particle: the recording, the [slides](https://github.com/EgyipTomi425/models-particle/releases/download/v4_2026_12/CalorimeterAIDukeNovitzky_v6.pptx), figures and tables.
+Overview, results and all links: [`articles/01_ePIC_LFHCal_AI_Reconstruction/2026/AI4EIC_2026/`](articles/01_ePIC_LFHCal_AI_Reconstruction/2026/AI4EIC_2026/README.md).
+
 Particle simulation project.
 
 ## Structure
 
-- `articles/` — articles and notes.
+- `articles/` — articles, talks and notes, by research line and year; for example [`articles/01_ePIC_LFHCal_AI_Reconstruction/2026/AI4EIC_2026/`](articles/01_ePIC_LFHCal_AI_Reconstruction/2026/AI4EIC_2026/README.md), the AI4EIC 2026 talk.
 - `files/` — project files.
 - `src/` — application source code (currently empty).
 - `outputs/` — generated simulation outputs (ignored by Git, except for the `.gitkeep` placeholder).

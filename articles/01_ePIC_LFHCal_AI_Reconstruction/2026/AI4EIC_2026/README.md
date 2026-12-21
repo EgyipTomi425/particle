@@ -109,10 +109,6 @@ layout hw#1 (3 2 2 2 2 3 3 3 8 8 8 8 8 layers, the oracle optimum with summers o
 exact optimum of all 1.1 × 10¹² ways to cut 60 layers into 13 channels: the oracle's mixing measure η is 0.242 against
 0.218 (near uniform 0.298, ePIC 7 0.453; pion test pairs).
 
-![a pion pair at 30 % overlap, per readout](https://raw.githubusercontent.com/EgyipTomi425/models-particle/v4_2026_12/lib/readout/results/v3/figures/seg_example_pion_30.png)
-
-A pion pair at 30 % overlap: the true A share of every cell, the best a readout allows, and the network.
-
 ### Fast enough: 2–15 µs per shower on one H200
 
 Timed on one H200 from the hit cells in GPU memory to the network output (token building, neighbour search, network), in

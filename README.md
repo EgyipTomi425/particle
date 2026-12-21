@@ -30,7 +30,7 @@ Particle simulation project.
 - `submodules/Particle_Physics_Visualization/` — Git submodule referencing [martinsandor707/Particle_Physics_Visualization](https://github.com/martinsandor707/Particle_Physics_Visualization) on its `main` branch.
 - `submodules/shape-form-particle/` — Git submodule referencing [EgyipTomi425/shape-form-particle](https://github.com/EgyipTomi425/shape-form-particle) on its `master` branch: analytic 3D shower-shape formulas (electron, muon, pion, proton) fitted to the LFHCal simulation, the answers to issue #1 (core, MIP segment and halo of the shower; `results/core_mip/`) and Sofiya's energy-density notebook of issue #2 (`notebooks/11_density.ipynb`).
 - `submodules/models-particle/` — Git submodule referencing [EgyipTomi425/models-particle](https://github.com/EgyipTomi425/models-particle) on its `master` branch: calorimeter neural-network models (segmentation, incidence angle, momentum).
-- `submodules/Echter_XGBoost/` — Git submodule referencing [EgyipTomi425/Echter_XGBoost](https://github.com/EgyipTomi425/Echter_XGBoost) on its `main` branch: GPU inference for XGBoost regression models in C++20 (CUDA, cuDF).
+- `submodules/Echter_XGBoost/` — Git submodule referencing [EgyipTomi425/Echter_XGBoost](https://github.com/EgyipTomi425/Echter_XGBoost) on its `master` branch: GPU inference for XGBoost regression models in C++20 (CUDA, cuDF).
 - `submodules/epic-slingshot/` — Git submodule referencing [robertlakatos/epic-slingshot](https://github.com/robertlakatos/epic-slingshot) on its `main` branch: interactive particle/physics slingshot simulation ([live demo](https://epic-slingshot.netlify.app/)).
 
 ## Clone
